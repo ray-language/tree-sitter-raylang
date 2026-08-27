@@ -1,0 +1,227 @@
+================================================================================
+Numeric literals
+================================================================================
+
+fn main() {
+    let a = 42;
+    let b = 0x1F;
+    let c = 0o755;
+    let d = 0b1010;
+    let e = 3.14;
+    let f = 1e21;
+    let g = 1.5e-3;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (let_statement
+        (identifier)
+        (float_literal))
+      (let_statement
+        (identifier)
+        (float_literal))
+      (let_statement
+        (identifier)
+        (float_literal)))))
+
+================================================================================
+Strings with escapes and interpolation
+================================================================================
+
+fn main() {
+    let s = "hola\n\t\"x\"";
+    let t = "n = ${n + 1}!";
+    let u = "anidado: ${f("dentro")}";
+    let dollar = "$5 y \${no}";
+    let hex = "\x41\u{1F600}";
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (string_literal
+          (string_content)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (string_content)
+          (escape_sequence)))
+      (let_statement
+        (identifier)
+        (string_literal
+          (string_content)
+          (interpolation
+            (binary_expression
+              (identifier)
+              (integer_literal)))
+          (string_content)))
+      (let_statement
+        (identifier)
+        (string_literal
+          (string_content)
+          (interpolation
+            (call_expression
+              (identifier)
+              (arguments
+                (string_literal
+                  (string_content)))))))
+      (let_statement
+        (identifier)
+        (string_literal
+          (string_content)
+          (string_content)
+          (escape_sequence)
+          (string_content)))
+      (let_statement
+        (identifier)
+        (string_literal
+          (escape_sequence)
+          (escape_sequence))))))
+
+================================================================================
+Template strings
+================================================================================
+
+fn main() {
+    let t = `linea 1
+linea "dos" con ${x}
+fin`;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (template_string_literal
+          (template_content)
+          (interpolation
+            (identifier))
+          (template_content))))))
+
+================================================================================
+Chars and bytes
+================================================================================
+
+fn main() {
+    let c = 'a';
+    let n = '\n';
+    let u = '\u{1F600}';
+    let b = b"\x00\xffok";
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (char_literal))
+      (let_statement
+        (identifier)
+        (char_literal))
+      (let_statement
+        (identifier)
+        (char_literal))
+      (let_statement
+        (identifier)
+        (bytes_literal)))))
+
+================================================================================
+Nested generics split >>
+================================================================================
+
+fn f(c: Caja<Caja<int>>) -> Map<string, [int]> {
+    m
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (primitive_type)))))))
+    (generic_type
+      (type_identifier)
+      (type_arguments
+        (primitive_type)
+        (array_type
+          (primitive_type))))
+    (block
+      (identifier))))
+
+================================================================================
+Types: tuple, fn, dyn, qualified
+================================================================================
+
+fn g(p: (int, string), h: fn(int) -> bool, o: dyn Eq + Show, q: geom.Point) -> unit {
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (tuple_type
+          (primitive_type)
+          (primitive_type)))
+      (parameter
+        (identifier)
+        (function_type
+          (primitive_type)
+          (primitive_type)))
+      (parameter
+        (identifier)
+        (dyn_type
+          (type_identifier)
+          (type_identifier)))
+      (parameter
+        (identifier)
+        (qualified_type
+          (qualified_type_name
+            (identifier)
+            (type_identifier)))))
+    (type_identifier)
+    (block)))

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "raylang",
+      "camelcase": "Raylang",
+      "title": "raylang",
+      "scope": "source.raylang",
+      "path": ".",
+      "file-types": ["ray"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^(ray|raylang)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "raylang grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Roberto Ayala",
+        "email": "dev@rayala.org"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/ray-language/tree-sitter-raylang",
+      "homepage": "https://raylang.dev"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "kotlin": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false,
+    "zig": false
+  }
+}

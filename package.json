@@ -1,0 +1,41 @@
+{
+  "name": "tree-sitter-raylang",
+  "version": "0.1.0",
+  "description": "raylang grammar for tree-sitter",
+  "repository": "github:ray-language/tree-sitter-raylang",
+  "homepage": "https://raylang.dev",
+  "license": "MIT",
+  "author": {
+    "name": "Roberto Ayala",
+    "email": "dev@rayala.org"
+  },
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "raylang"
+  ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "queries/*",
+    "src/**"
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate --abi 14",
+    "test": "tree-sitter test",
+    "parse-corpus": "sh tools/parse-corpus.sh"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.13"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.raylang",
+      "file-types": [
+        "ray"
+      ],
+      "injection-regex": "^(ray|raylang)$"
+    }
+  ]
+}

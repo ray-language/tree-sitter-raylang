@@ -1,0 +1,535 @@
+================================================================================
+Operator precedence
+================================================================================
+
+fn main() {
+    let a = 1 + 2 * 3;
+    let b = 1 < 2 && 3 >= 4 || !flag;
+    let c = x & y | z ^ w << 2 >> 1;
+    let d = -n + ~m;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (binary_expression
+          (integer_literal)
+          (binary_expression
+            (integer_literal)
+            (integer_literal))))
+      (let_statement
+        (identifier)
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (integer_literal)
+              (integer_literal))
+            (binary_expression
+              (integer_literal)
+              (integer_literal)))
+          (unary_expression
+            (identifier))))
+      (let_statement
+        (identifier)
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (binary_expression
+            (identifier)
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (integer_literal))
+              (integer_literal)))))
+      (let_statement
+        (identifier)
+        (binary_expression
+          (unary_expression
+            (identifier))
+          (unary_expression
+            (identifier)))))))
+
+================================================================================
+Pipeline and UFCS
+================================================================================
+
+fn main() {
+    let r = xs |> filter(even) |> fold(0, add);
+    let s = "hola".len().to_string();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (pipeline_expression
+          (pipeline_expression
+            (identifier)
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier))))
+          (call_expression
+            (identifier)
+            (arguments
+              (integer_literal)
+              (identifier)))))
+      (let_statement
+        (identifier)
+        (call_expression
+          (field_expression
+            (call_expression
+              (field_expression
+                (string_literal
+                  (string_content))
+                (identifier))
+              (arguments))
+            (identifier))
+          (arguments))))))
+
+================================================================================
+Cast, index, try
+================================================================================
+
+fn f() -> Result<int, string> {
+    let x = 3.9 as int;
+    let y = arr[i + 1];
+    let v = parse(s)?;
+    Result.Ok(v)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (generic_type
+      (type_identifier)
+      (type_arguments
+        (primitive_type)
+        (primitive_type)))
+    (block
+      (let_statement
+        (identifier)
+        (cast_expression
+          (float_literal)
+          (primitive_type)))
+      (let_statement
+        (identifier)
+        (index_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (integer_literal))))
+      (let_statement
+        (identifier)
+        (try_expression
+          (call_expression
+            (identifier)
+            (arguments
+              (identifier)))))
+      (call_expression
+        (field_expression
+          (identifier)
+          (identifier))
+        (arguments
+          (identifier))))))
+
+================================================================================
+If, if-else-if and block value
+================================================================================
+
+fn main() -> int {
+    let x = if (a > 0) { 1 } else if (a < 0) { -1 } else { 0 };
+    x
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (primitive_type)
+    (block
+      (let_statement
+        (identifier)
+        (if_expression
+          (parenthesized_condition
+            (binary_expression
+              (identifier)
+              (integer_literal)))
+          (block
+            (integer_literal))
+          (if_expression
+            (parenthesized_condition
+              (binary_expression
+                (identifier)
+                (integer_literal)))
+            (block
+              (unary_expression
+                (integer_literal)))
+            (block
+              (integer_literal)))))
+      (identifier))))
+
+================================================================================
+If-let sugar
+================================================================================
+
+fn main() {
+    if let Option.Some(v) = find(xs) {
+        print(v);
+    } else {
+        print("nada");
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (if_expression
+          (let_condition
+            (enum_pattern
+              (pattern_path
+                (identifier)
+                (identifier))
+              (identifier))
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier))))
+          (block
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (identifier)))))
+          (block
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (string_literal
+                    (string_content)))))))))))
+
+================================================================================
+Match with guards and nested patterns
+================================================================================
+
+fn main() {
+    let s = match (r) {
+        Result.Ok(Option.Some(v)) if v > 0 => "pos",
+        Result.Ok(_) => "otro",
+        Result.Err(e) => e,
+    };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (match_expression
+          (identifier)
+          (match_body
+            (match_arm
+              (enum_pattern
+                (pattern_path
+                  (identifier)
+                  (identifier))
+                (enum_pattern
+                  (pattern_path
+                    (identifier)
+                    (identifier))
+                  (identifier)))
+              (match_guard
+                (binary_expression
+                  (identifier)
+                  (integer_literal)))
+              (string_literal
+                (string_content)))
+            (match_arm
+              (enum_pattern
+                (pattern_path
+                  (identifier)
+                  (identifier))
+                (wildcard_pattern))
+              (string_literal
+                (string_content)))
+            (match_arm
+              (enum_pattern
+                (pattern_path
+                  (identifier)
+                  (identifier))
+                (identifier))
+              (identifier))))))))
+
+================================================================================
+Struct literal and struct pattern
+================================================================================
+
+fn main() {
+    let p = Point { x: 1, y: 2 };
+    let q = geom.Point { x: 0, y: 0 };
+    match (shape) {
+        Shape.At(Point { x, y: py }) => x + py,
+        _ => 0,
+    };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (struct_literal
+          (identifier)
+          (field_initializer_list
+            (field_initializer
+              (identifier)
+              (integer_literal))
+            (field_initializer
+              (identifier)
+              (integer_literal)))))
+      (let_statement
+        (identifier)
+        (struct_literal
+          (qualified_type_name
+            (identifier)
+            (type_identifier))
+          (field_initializer_list
+            (field_initializer
+              (identifier)
+              (integer_literal))
+            (field_initializer
+              (identifier)
+              (integer_literal)))))
+      (expression_statement
+        (match_expression
+          (identifier)
+          (match_body
+            (match_arm
+              (enum_pattern
+                (pattern_path
+                  (identifier)
+                  (identifier))
+                (struct_pattern
+                  (identifier)
+                  (field_pattern
+                    (identifier))
+                  (field_pattern
+                    (identifier)
+                    (identifier))))
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (match_arm
+              (wildcard_pattern)
+              (integer_literal))))))))
+
+================================================================================
+Arrays, tuples and maps
+================================================================================
+
+fn main() {
+    let xs = [1, 2, 3];
+    let t = (1, "dos", 3.0);
+    let first = t.0;
+    let ages = ["ana": 30, "beto": 25];
+    var empty: Map<char, int> = [:];
+    let (a, b) = pair;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (array_expression
+          (integer_literal)
+          (integer_literal)
+          (integer_literal)))
+      (let_statement
+        (identifier)
+        (tuple_expression
+          (integer_literal)
+          (string_literal
+            (string_content))
+          (float_literal)))
+      (let_statement
+        (identifier)
+        (field_expression
+          (identifier)
+          (tuple_index)))
+      (let_statement
+        (identifier)
+        (map_expression
+          (map_entry
+            (string_literal
+              (string_content))
+            (integer_literal))
+          (map_entry
+            (string_literal
+              (string_content))
+            (integer_literal))))
+      (var_statement
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (primitive_type)
+            (primitive_type)))
+        (map_expression))
+      (let_statement
+        (tuple_pattern
+          (identifier)
+          (identifier))
+        (identifier)))))
+
+================================================================================
+Anonymous functions
+================================================================================
+
+fn main() {
+    let inc = fn(n: int) -> int { n + 1 };
+    each(xs, fn(x: int) { print(x); });
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (anonymous_function
+          (parameters
+            (parameter
+              (identifier)
+              (primitive_type)))
+          (primitive_type)
+          (block
+            (binary_expression
+              (identifier)
+              (integer_literal)))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier)
+            (anonymous_function
+              (parameters
+                (parameter
+                  (identifier)
+                  (primitive_type)))
+              (block
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (arguments
+                      (identifier))))))))))))
+
+================================================================================
+While and for loops
+================================================================================
+
+fn main() {
+    var i = 0;
+    while (i < 10) {
+        i = i + 1;
+    }
+    for x in xs {
+        print(x);
+    }
+    for j in 0..10 {
+        print(j);
+    }
+    for (k, v) in ages {
+        print(k);
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (var_statement
+        (identifier)
+        (integer_literal))
+      (while_statement
+        (binary_expression
+          (identifier)
+          (integer_literal))
+        (block
+          (assignment_statement
+            (identifier)
+            (binary_expression
+              (identifier)
+              (integer_literal)))))
+      (for_statement
+        (identifier)
+        (identifier)
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier))))))
+      (for_statement
+        (identifier)
+        (range
+          (integer_literal)
+          (integer_literal))
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier))))))
+      (for_statement
+        (tuple_pattern
+          (identifier)
+          (identifier))
+        (identifier)
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier)))))))))

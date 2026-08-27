@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # El parser generado (src/) va versionado: regenerar y exigir que
+      # coincida con lo commiteado evita un src/ desincronizado de grammar.js.
+      - name: Generate parser and check it is committed
+        run: |
+          npx tree-sitter generate --abi 14
+          git diff --exit-code -- src
+      - name: Corpus unit tests
+        run: npx tree-sitter test
+      - name: Dogfooding — parse every .ray in ray-language/raylang
+        run: |
+          git clone --depth 1 https://github.com/ray-language/raylang.git /tmp/raylang
+          sh tools/parse-corpus.sh /tmp/raylang

@@ -1,0 +1,301 @@
+================================================================================
+Function with parameters and return type
+================================================================================
+
+fn add(a: int, b: int) -> int {
+    a + b
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (binary_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Imports and from-imports
+================================================================================
+
+import std/math;
+import std/http as h;
+from std/json import to_json, parse as parse_json;
+pub from util import helper;
+
+fn main() {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    (module_path
+      (identifier)
+      (identifier)))
+  (import_declaration
+    (module_path
+      (identifier)
+      (identifier))
+    (identifier))
+  (from_import_declaration
+    (module_path
+      (identifier)
+      (identifier))
+    (import_name
+      (identifier))
+    (import_name
+      (identifier)
+      (identifier)))
+  (from_import_declaration
+    (visibility_modifier)
+    (module_path
+      (identifier))
+    (import_name
+      (identifier)))
+  (function_item
+    (identifier)
+    (parameters)
+    (block)))
+
+================================================================================
+Struct, enum and const
+================================================================================
+
+struct Point {
+    x: int,
+    y: int,
+}
+
+enum Shape {
+    Circle(float),
+    Rect(float, float),
+    Empty,
+}
+
+const MAX: int = 100;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_item
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (identifier)
+        (primitive_type))
+      (field_declaration
+        (identifier)
+        (primitive_type))))
+  (enum_item
+    (type_identifier)
+    (enum_variant_list
+      (enum_variant
+        (identifier)
+        (primitive_type))
+      (enum_variant
+        (identifier)
+        (primitive_type)
+        (primitive_type))
+      (enum_variant
+        (identifier))))
+  (const_item
+    (identifier)
+    (primitive_type)
+    (integer_literal)))
+
+================================================================================
+Generic function with bounds
+================================================================================
+
+fn largest<T: Ord + Show>(items: [T]) -> T {
+    items[0]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (trait_bounds
+          (type_identifier)
+          (type_identifier))))
+    (parameters
+      (parameter
+        (identifier)
+        (array_type
+          (type_identifier))))
+    (type_identifier)
+    (block
+      (index_expression
+        (identifier)
+        (integer_literal)))))
+
+================================================================================
+Trait and impl
+================================================================================
+
+trait Greeter {
+    fn greet(self) -> string;
+    fn hello(self) -> string {
+        "hi"
+    }
+}
+
+impl Greeter for Point {
+    fn greet(self) -> string {
+        "point"
+    }
+}
+
+impl<T: Show> Wrapper<T> for Caja<T> {
+    fn show(self) -> string {
+        "caja"
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trait_item
+    (type_identifier)
+    (trait_body
+      (method_signature
+        (identifier)
+        (parameters
+          (parameter
+            (self_parameter)))
+        (primitive_type))
+      (method_signature
+        (identifier)
+        (parameters
+          (parameter
+            (self_parameter)))
+        (primitive_type)
+        (block
+          (string_literal
+            (string_content))))))
+  (impl_item
+    (type_identifier)
+    (type_identifier)
+    (impl_body
+      (method_signature
+        (identifier)
+        (parameters
+          (parameter
+            (self_parameter)))
+        (primitive_type)
+        (block
+          (string_literal
+            (string_content))))))
+  (impl_item
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (trait_bounds
+          (type_identifier))))
+    (type_identifier)
+    (type_arguments
+      (type_identifier))
+    (generic_type
+      (type_identifier)
+      (type_arguments
+        (type_identifier)))
+    (impl_body
+      (method_signature
+        (identifier)
+        (parameters
+          (parameter
+            (self_parameter)))
+        (primitive_type)
+        (block
+          (string_literal
+            (string_content)))))))
+
+================================================================================
+Extern blocks
+================================================================================
+
+extern "m" {
+    fn cos(x: float) -> float;
+}
+
+extern "sqlite3" blocking {
+    fn sqlite3_open(path: string) -> int;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (extern_block
+    (string_literal
+      (string_content))
+    (extern_body
+      (extern_signature
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (primitive_type)))
+        (primitive_type))))
+  (extern_block
+    (string_literal
+      (string_content))
+    (blocking_modifier)
+    (extern_body
+      (extern_signature
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (primitive_type)))
+        (primitive_type)))))
+
+================================================================================
+Annotations
+================================================================================
+
+@test
+fn works() -> bool {
+    true
+}
+
+@derive(Eq, Show, Hash)
+struct Id {
+    value: int,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (annotation
+    (identifier))
+  (function_item
+    (identifier)
+    (parameters)
+    (primitive_type)
+    (block
+      (boolean_literal)))
+  (annotation
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier))
+  (struct_item
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (identifier)
+        (primitive_type)))))
