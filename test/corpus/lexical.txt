@@ -225,3 +225,33 @@ fn g(p: (int, string), h: fn(int) -> bool, o: dyn Eq + Show, q: geom.Point) -> u
             (type_identifier)))))
     (type_identifier)
     (block)))
+
+================================================================================
+Integer literals with a width suffix
+================================================================================
+
+fn main() -> int {
+    let a = 255u8;
+    let b = 0xFFu32;
+    let c = 7u64;
+    0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (primitive_type)
+    (block
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (let_statement
+        (identifier)
+        (integer_literal))
+      (integer_literal))))

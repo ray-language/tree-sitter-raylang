@@ -618,13 +618,17 @@ module.exports = grammar({
         $.bytes_literal,
       ),
 
+    // Sufijo opcional de ancho (M192): 255u8, 7u64, 0xFFu32.
     integer_literal: _ =>
       token(
-        choice(
-          /[0-9]+/,
-          /0[xX][0-9a-fA-F]+/,
-          /0[oO][0-7]+/,
-          /0[bB][01]+/,
+        seq(
+          choice(
+            /0[xX][0-9a-fA-F]+/,
+            /0[oO][0-7]+/,
+            /0[bB][01]+/,
+            /[0-9]+/,
+          ),
+          optional(choice('u8', 'u32', 'u64')),
         ),
       ),
 
