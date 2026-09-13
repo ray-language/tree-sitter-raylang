@@ -533,3 +533,32 @@ fn main() {
               (identifier)
               (arguments
                 (identifier)))))))))
+
+================================================================================
+Break and continue statements
+================================================================================
+
+fn main() {
+    while (true) {
+        if (x) { break; } else { continue; }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (while_statement
+        (boolean_literal)
+        (block
+          (expression_statement
+            (if_expression
+              (parenthesized_condition
+                (identifier))
+              (block
+                (break_statement))
+              (block
+                (continue_statement)))))))))

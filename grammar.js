@@ -324,6 +324,8 @@ module.exports = grammar({
         $.var_statement,
         $.assignment_statement,
         $.return_statement,
+        $.break_statement,
+        $.continue_statement,
         $.while_statement,
         $.for_statement,
         $.expression_statement,
@@ -360,6 +362,9 @@ module.exports = grammar({
       ),
 
     return_statement: $ => seq('return', optional($._expression), ';'),
+    // M191: `break;` / `continue;` dentro de bucles.
+    break_statement: _ => seq('break', ';'),
+    continue_statement: _ => seq('continue', ';'),
 
     while_statement: $ =>
       seq(

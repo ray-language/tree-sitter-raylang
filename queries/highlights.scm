@@ -77,6 +77,7 @@
 
 "fn" @keyword.function
 "return" @keyword.return
+["break" "continue"] @keyword.repeat
 
 [
   "if"
@@ -128,3 +129,6 @@
 ["," ";" ":" "."] @punctuation.delimiter
 
 (comment) @comment
+; `///` es documentación (visible en LSP/raydoc).
+((comment) @comment.documentation
+  (#match? @comment.documentation "^///"))
